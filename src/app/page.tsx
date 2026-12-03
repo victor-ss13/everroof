@@ -1,4 +1,4 @@
-import styles from "./page.module.css";
+import styles from "./page.module.scss";
 
 const sections = [
   { id: "services", title: "Our Services" },
