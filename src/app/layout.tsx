@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import DemoBanner from "@/components/DemoBanner";
+import DemoBanner from "@/components/demo/DemoBanner";
+import Header from "@/components/header/Header";
+import Footer from "@/components/footer/Footer";
 import "./globals.scss";
 
 export const metadata: Metadata = {
@@ -13,7 +15,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en">
       <body>
         <DemoBanner />
+        <Header />
         {children}
+        <Footer />
       </body>
     </html>
   )
