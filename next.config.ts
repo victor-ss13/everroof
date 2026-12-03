@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   output: "export",
   // permite que outro aparelho da rede use o servidor de desenvolvimento (só o IP, sem http nem porta)
   allowedDevOrigins: ["192.168.1.78"],
+  images: { unoptimized: true },
 };
 
 export default nextConfig;

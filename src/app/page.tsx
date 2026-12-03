@@ -1,4 +1,5 @@
 import styles from "./page.module.scss";
+import Hero from "@/components/hero/Hero";
 
 const sections = [
   { id: "services", title: "Our Services" },
@@ -9,16 +10,14 @@ const sections = [
 ];
 
 export default function Home() {
-  return(
+  return (
     <main>
-      <section className={styles.section}>
-        <h1>Roofing in Boca Raton, FL</h1>
-      </section>
+      <Hero />
 
       {sections.map((section) => (
         <section key={section.id} id={section.id} className={styles.section}>
           <h2>{section.title}</h2>
-          <p>Content coming soon</p>
+          <p>Content coming soon.</p>
         </section>
       ))}
     </main>
