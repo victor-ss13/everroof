@@ -1,6 +1,11 @@
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --graphite: #2b2d31;
+  --brick: #9e3d2b;
+  --brick-dark: #7f3022;
+  --brick-light: #e8896f; // só sobre fundo grafite
+  --off-white: #faf8f5;
+  --sand: #efeae4;
+  --gray: #5c5f66;
   color-scheme: light;
 }
 
@@ -14,10 +19,28 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.5;
+  color: var(--graphite);
+  background: var(--off-white);
+  font-family: var(--font-source-sans), Arial, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-merriweather), Georgia, serif;
+  line-height: 1.25;
+}
+
+a {
+  color: var(--brick);
+}
+
+// contorno visível para quem navega pelo teclado
+:focus-visible {
+  outline: 3px solid var(--brick);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
