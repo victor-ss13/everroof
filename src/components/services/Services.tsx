@@ -11,7 +11,7 @@ const services = [
     },
     {
         title: "Roof Inspections",
-        descriptions: "Checking the condition of your roof and spotting problems early.",
+        description: "Checking the condition of your roof and spotting problems early.",
     },
 ];
 
