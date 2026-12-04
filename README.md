@@ -61,12 +61,12 @@ To publish on Vercel or Cloudflare Pages, connect the repository and set `NEXT_P
 
 ### Checklist before publishing
 
-- [ ] WhatsApp number replaced with a fictional or dedicated one, followed by a new build
-- [ ] Personal number absent from the code and from the Git history
-- [ ] No personal or location metadata in images
+- [x] WhatsApp number replaced with a fictional or dedicated one, followed by a new build
+- [x] Personal number absent from the code and from the Git history
+- [x] No personal or location metadata in images
 - [ ] Tested on phone and desktop, including links, buttons and keyboard navigation
-- [ ] English text reviewed
-- [ ] The site is clearly identified as a demo
+- [x] English text reviewed
+- [x] The site is clearly identified as a demo
 
 ## Image credits
 
