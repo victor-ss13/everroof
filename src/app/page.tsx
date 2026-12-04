@@ -3,6 +3,7 @@ import Hero from "@/components/hero/Hero";
 import Services from "@/components/services/Services";
 import About from "@/components/about/About";
 import Gallery from "@/components/gallery/Gallery";
+import Testimonials from "@/components/testimonials/Testimonials";
 
 const sections = [
   { id: "testimonials", title: "Sample Testimonials" },
@@ -13,19 +14,15 @@ export default function Home() {
   return (
     <main>
       <Hero />
-
       <Services />
-
       <About />
-
       <Gallery />
+      <Testimonials />
 
-      {sections.map((section) => (
-        <section key={section.id} id={section.id} className={styles.section}>
-          <h2>{section.title}</h2>
-          <p>Content coming soon.</p>
-        </section>
-      ))}
+      <section id="contact" className={styles.section}>
+        <h2>Contact Us</h2>
+        <p>Content coming soon.</p>
+      </section>
     </main>
   );
 }
