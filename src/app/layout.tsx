@@ -5,7 +5,7 @@ import Header from "@/components/header/Header";
 import Footer from "@/components/footer/Footer";
 import "./globals.scss";
 
-const merriewather = Merriweather({
+const merriweather = Merriweather({
   subsets: ["latin"],
   variable: "--font-merriweather",
 });
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${merriewather.variable} ${sourceSans.variable}`}>
+    <html lang="en" className={`${merriweather.variable} ${sourceSans.variable}`}>
       <body>
         <a href="#main" className="skip-link">Skip to content</a>
         <DemoBanner />
