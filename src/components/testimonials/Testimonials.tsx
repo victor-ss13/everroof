@@ -3,7 +3,7 @@ import styles from "./Testimonials.module.scss";
 const testimonials = [
     "They explained the problem clearly before starting any work.",
     "The crew kept the yard clean and finished the repair neatly.",
-    "Communication was easy from the first message tot he final walkthrough.",
+    "Communication was easy from the first message to the final walkthrough.",
 ];
 
 export default function Testimonials() {

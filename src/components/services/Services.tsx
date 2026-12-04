@@ -3,7 +3,7 @@ import styles from "./Services.module.scss";
 const services = [
     {
         title: "Roof Repair",
-        description: "Fixing leaks, broken titles and damaged flashing.",
+        description: "Fixing leaks, broken tiles and damaged flashing.",
     },
     {
         title: "Roof Replacement",
