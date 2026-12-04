@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# EverRoof (demo)
 
-## Getting Started
+A single-page website for **EverRoof, a fictional roofing company** in Boca Raton, FL.
 
-First, run the development server:
+This is a study and portfolio project. There is no real company, client or contract behind it. Testimonials are examples written for the demo, and photos are illustrative stock images, not completed jobs.
+
+## Features
+
+- Sections: hero, services, about, gallery, sample testimonials and contact
+- Contact form that opens WhatsApp with a pre-filled message
+- Responsive layout and basic accessibility (skip link, visible focus, semantic HTML)
+- Static export: no server, database or API
+- Search engine indexing disabled, since this is a demo
+
+## Tech stack
+
+- Next.js 16 (App Router) with static export
+- React 19 and TypeScript
+- SCSS Modules
+
+## Running locally
+
+Requires Node.js 20.9 or later.
 
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+On Windows PowerShell, `cp` also works. Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To test on a phone connected to the same Wi-Fi, replace the IP in `allowedDevOrigins` (`next.config.ts`) with your computer's local IP, restart the dev server and open `http://YOUR_IP:3000` on the phone.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Changing the WhatsApp number
 
-## Learn More
+Edit `.env.local`:
 
-To learn more about Next.js, take a look at the following resources:
+```
+NEXT_PUBLIC_WHATSAPP_NUMBER=15555550100
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Use digits only, with the country code (no `+`, spaces or dashes). Restart the dev server or run the build again after changing it. If the variable is empty, the form button is disabled and the call link is hidden.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Never commit `.env.local`.
+- The value is embedded in the published files, so anyone can read it. Do not publish with a personal number.
 
-## Deploy on Vercel
+## How the contact form works
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The form builds a `wa.me` link. The visitor still has to press send inside WhatsApp. Messages are not sent automatically and no lead is stored. An email link is available as an alternative, and a call link when a number is set.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Building and publishing
+
+```bash
+npm run build
+```
+
+The static site is generated in `out/`.
+
+To publish on Vercel or Cloudflare Pages, connect the repository and set `NEXT_PUBLIC_WHATSAPP_NUMBER` in the project's environment variables. On Cloudflare Pages, use `npm run build` as the build command and `out` as the output directory.
+
+### Checklist before publishing
+
+- [ ] WhatsApp number replaced with a fictional or dedicated one, followed by a new build
+- [ ] Personal number absent from the code and from the Git history
+- [ ] No personal or location metadata in images
+- [ ] Tested on phone and desktop, including links, buttons and keyboard navigation
+- [ ] English text reviewed
+- [ ] The site is clearly identified as a demo
+
+## Image credits
+
+See [CREDITS.md](CREDITS.md).
