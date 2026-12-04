@@ -6,13 +6,13 @@
 |---|---|---|---|
 | `src/assets/hero.webp` | João Jesus | https://www.pexels.com/photo/brown-concrete-roofs-925684/ | [Pexels License](https://www.pexels.com/license/) |
 | `src/assets/gallery/gallery-1.webp` | Noa van Ieperen | https://unsplash.com/photos/jSvWD_yKzdg | [Unsplash License](https://unsplash.com/license) |
-| `src/assets/gallery/gallery-2.webp` | Filip Filipovic | https://www.pexels.com/photo/8046081/ (to confirm) | [Pexels License](https://www.pexels.com/license/) |
-| `src/assets/gallery/gallery-3.webp` | wolfart | https://www.pexels.com/photo/26595553/ (to confirm) | [Pexels License](https://www.pexels.com/license/) |
-| `src/assets/gallery/gallery-4.webp` | Marek Prášil | https://www.pexels.com/photo/38625505/ (to confirm) | [Pexels License](https://www.pexels.com/license/) |
+| `src/assets/gallery/gallery-2.webp` | Filip Filipovic | https://www.pexels.com/photo/close-up-shot-of-a-roof-8046081/ | [Pexels License](https://www.pexels.com/license/) |
+| `src/assets/gallery/gallery-3.webp` | wolfart | https://www.pexels.com/photo/modern-mansion-facade-26595553/ | [Pexels License](https://www.pexels.com/license/) |
+| `src/assets/gallery/gallery-4.webp` | Marek Prášil | https://www.pexels.com/photo/close-up-of-terracotta-roof-tiles-in-croatia-38625505/ | [Pexels License](https://www.pexels.com/license/) |
 | `src/assets/gallery/gallery-5.webp` | ninobur | https://www.pexels.com/photo/palm-trees-and-roofs-of-buildings-in-town-18687105/ | [Pexels License](https://www.pexels.com/license/) |
-| `src/assets/gallery/gallery-6.webp` | Jan van der Wolf | https://www.pexels.com/photo/16587704/ (to confirm) | [Pexels License](https://www.pexels.com/license/) |
+| `src/assets/gallery/gallery-6.webp` | Jan van der Wolf | https://www.pexels.com/photo/roof-with-red-tiles-on-the-background-of-clear-blue-sky-16587704/ | [Pexels License](https://www.pexels.com/license/) |
 
-Changes made to the originals: cropped (gallery only), resized and converted to WebP.
+Changes made to the originals: cropped (gallery only), resized (gallery to 800 px wide) and converted to WebP.
 
 ## Where to find more images
 
