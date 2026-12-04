@@ -1,0 +1,59 @@
+.contact {
+  padding: 3rem 1rem;
+  text-align: center;
+  background: var(--sand);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 32rem;
+  margin: 2rem auto;
+  text-align: left;
+
+  label {
+    font-weight: 700;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    margin-bottom: 0.75rem;
+    padding: 0.75rem;
+    font: inherit;
+    background: #fff;
+    border: 1px solid var(--gray);
+    border-radius: 4px;
+  }
+
+  button {
+    padding: 0.75rem;
+    font: inherit;
+    font-weight: 700;
+    color: #fff;
+    background: var(--brick);
+    border: 0;
+    border-radius: 4px;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--brick-dark);
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.hint {
+  font-size: 0.875rem;
+  color: var(--gray);
+}
+
+.other {
+  overflow-wrap: anywhere;
+}
