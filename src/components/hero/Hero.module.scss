@@ -1,63 +1,52 @@
+@use "../../styles/mixins" as *;
+
 .hero {
-  position: relative; // referência para a imagem com "fill"
-  isolation: isolate;
-  display: flex;
+  // topo menor que o ritmo padrão: o header já dá respiro acima
+  padding-block: var(--space-3xl) var(--space-4xl); // 48px topo, 64px base
+}
+
+.inner {
+  display: grid;
+  gap: var(--space-3xl);
   align-items: center;
-  justify-content: center;
-  min-height: 75vh;
-  padding: 3rem 1rem;
-  text-align: center;
-  color: #fff;
 
-  // camada escura: garante 4,5:1 para o texto branco
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: rgb(43 45 49 / 65%);
-  }
-
-  a:focus-visible {
-    outline-color: #fff;
+  @include from($bp-lg) {
+    grid-template-columns: 1fr 1fr; // split: texto | imagem
+    gap: var(--space-4xl);
   }
 }
 
-.image {
-  z-index: -2;
-  object-fit: cover;
-  object-position: 45% bottom; // mantém os telhados visíveis no celular
+.content h1 {
+  margin-bottom: var(--space-lg);
+  font-size: var(--text-hero);
+  line-height: 1.1; // título grande precisa de entrelinha mais justa
 }
 
-.content {
-  max-width: 40rem;
-
-  h1 {
-    font-size: clamp(2rem, 6vw, 3.25rem);
-    margin-bottom: 1rem;
-  }
+.lead {
+  max-width: 40ch; // linha curta, fácil de ler
+  font-size: var(--text-lg);
+  color: var(--gray);
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 1rem;
-  margin-top: 2rem;
-}
-
-.primary,
-.secondary {
-  padding: 0.75rem 1.5rem;
-  border: 2px solid transparent;
-  border-radius: 4px;
-  font-weight: 700;
-  color: #fff;
-  text-decoration: none;
+  align-items: center;
+  gap: var(--space-lg) var(--space-xl);
+  margin-top: var(--space-2xl);
 }
 
 .primary {
+  padding: var(--space-md) var(--space-xl);
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  color: var(--off-white);
   background: var(--brick);
+  text-decoration: none;
+
+  @include motion-ok {
+    transition: background-color var(--duration-fast) var(--ease-standard);
+  }
 
   &:hover {
     background: var(--brick-dark);
@@ -65,10 +54,35 @@
 }
 
 .secondary {
-  border-color: #fff;
+  display: inline-block;
+  padding-block: var(--space-sm); // área de toque
+  font-weight: 600;
+  color: var(--graphite);
+  text-decoration: underline;
+  text-decoration-color: var(--brick); // o acento marca o link, sem pintar o texto
+  text-underline-offset: 0.25em;
+
+  @include motion-ok {
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
 
   &:hover {
-    color: var(--graphite);
-    background: #fff;
+    color: var(--brick);
   }
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;         // enquadramento fixo; recorta um pouco da foto 3:2
+  object-fit: cover;
+  object-position: 45% 85%; // mantém os telhados no quadro (mesmo valor do MVP)
+  border-radius: var(--radius-md);
+}
+
+.caption {
+  margin-top: var(--space-sm);
+  font-size: var(--text-sm);
+  color: var(--gray);
 }
