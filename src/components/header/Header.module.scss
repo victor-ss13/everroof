@@ -18,43 +18,15 @@
 }
 
 .brand {
+  margin-right: auto;
   font-family: var(--font-heading), Georgia, serif;
   font-size: var(--text-lg);
   font-weight: 700;
   color: var(--graphite);
   text-decoration: none;
-}
-
-.nav {
-  order: 3;    // celular: vai para a linha de baixo (provisório até o menu mobile)
-  width: 100%;
 
   @include from($bp-md) {
-    order: 0;  // tablet+: volta para o meio, entre logo e botão
-    width: auto;
-  }
-}
-
-.list {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  column-gap: var(--space-lg);
-  list-style: none;
-}
-
-.link {
-  display: inline-block;
-  padding-block: var(--space-sm); // área de toque ~44px de altura
-  color: var(--graphite);
-  text-decoration: none;
-
-  @include motion-ok {
-    transition: color var(--duration-fast) var(--ease-standard);
-  }
-
-  &:hover {
-    color: var(--brick);
+    margin-right: 0;
   }
 }
 

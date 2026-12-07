@@ -1,5 +1,6 @@
 import { phone } from "@/lib/contact";
 import styles from "./Header.module.scss";
+import NavMenu from "./NavMenu";
 
 const links = [
   { href: "#services", label: "Services" },
@@ -16,15 +17,7 @@ export default function Header() {
       <div className={`container ${styles.inner}`}>
         <a href="#" className={styles.brand}>EverRoof</a>
 
-        <nav aria-label="Main" className={styles.nav}>
-          <ul className={styles.list}>
-            {links.map((link) => (
-              <li key={link.href}>
-                <a href={link.href} className={styles.link}>{link.label}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <NavMenu links={links} />
 
         {/* Sem número configurado, o botão não aparece (mesma regra do Contact). */}
         {phone && (

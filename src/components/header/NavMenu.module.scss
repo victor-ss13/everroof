@@ -1,0 +1,83 @@
+@use "../../styles/mixins" as *;
+
+.toggle {
+  padding: var(--space-sm) var(--space-md);
+  border: var(--hairline);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-weight: 600;
+  color: var(--graphite);
+  background: transparent;
+  cursor: pointer;
+
+  @include from($bp-md) {
+    display: none; // desktop: a lista aparece direto, sem botão
+  }
+}
+
+.nav {
+  // Celular: painel abaixo do header, por cima do conteúdo (posicionado pelo header sticky)
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding: var(--space-sm) var(--gutter) var(--space-lg);
+  background: var(--off-white);
+  border-bottom: var(--hairline);
+
+  // Fechado: invisível e fora do teclado e do leitor de tela
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-8px);
+
+  @include motion-ok {
+    transition:
+      opacity var(--duration-base) var(--ease-standard),
+      transform var(--duration-base) var(--ease-standard),
+      visibility var(--duration-base); // ao fechar, só some depois do fade
+  }
+
+  &[data-open="true"] {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+
+  @include from($bp-md) {
+    // Desktop: lista normal na linha do header, sempre visível
+    position: static;
+    padding: 0;
+    background: none;
+    border: 0;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+.list {
+  display: flex;
+  flex-direction: column; // celular: um link por linha
+  list-style: none;
+
+  @include from($bp-md) {
+    flex-direction: row;
+    column-gap: var(--space-lg);
+  }
+}
+
+.link {
+  display: block;
+  padding-block: var(--space-sm); // área de toque ~44px
+  color: var(--graphite);
+  text-decoration: none;
+
+  @include motion-ok {
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+
+  &:hover {
+    color: var(--brick);
+  }
+}
