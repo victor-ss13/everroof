@@ -10,7 +10,7 @@ const services = [
         description: "Removing an old roof and installing a new one.",
     },
     {
-        title: "Roof Inspections",
+        title: "Roof Inspection",
         description: "Checking the condition of your roof and spotting problems early.",
     },
 ];
