@@ -1,8 +1,6 @@
 import ContactForm from "./ContactForm";
 import styles from "./Contact.module.scss";
-
-const phone = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "";
-const email = "info@everroof.example";
+import { phone, email } from "@/lib/contact";
 
 export default function Contact() {
   return (
