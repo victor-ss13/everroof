@@ -1,3 +1,5 @@
+@use "../../styles/mixins" as *; // "as *": usa from() direto, sem prefixo mixins.from()
+
 .header {
   display: flex;
   flex-direction: column;
@@ -12,14 +14,14 @@
     outline-color: var(--brick-light);
   }
 
-  @media (min-width: 768px) {
+  @include from($bp-md) {
     flex-direction: row;
     justify-content: space-between;
   }
 }
 
 .brand {
-  font-family: var(--font-merriweather), Georgia, serif;
+  font-family: var(--font-heading), Georgia, serif;
   font-size: 1.5rem;
   font-weight: 700;
   color: var(--brick-light);

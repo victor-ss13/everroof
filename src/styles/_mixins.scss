@@ -1,0 +1,19 @@
+// Breakpoints. Media queries não aceitam var(), por isso aqui são variáveis SCSS.
+$bp-md: 768px;  // tablet: o valor que o site já usa em 4 módulos
+$bp-lg: 1024px; // desktop: onde os layouts split (texto | imagem) ficam lado a lado
+
+// Mobile first: estilos fora do mixin valem para todos os tamanhos;
+// o que vai dentro só vale da largura $bp para cima.
+@mixin from($bp) {
+  @media (min-width: $bp) {
+    @content;
+  }
+}
+
+// Movimento é opt-in: o padrão do site é estático, e a animação só é aplicada
+// se o visitante NÃO pediu redução de movimento no sistema operacional.
+@mixin motion-ok {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}
