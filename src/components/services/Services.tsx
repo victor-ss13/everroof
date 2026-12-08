@@ -1,4 +1,5 @@
 import styles from "./Services.module.scss";
+import { Reveal } from "@/components/motion/Reveal";
 
 const services = [
   {
@@ -11,32 +12,40 @@ const services = [
   },
   {
     title: "Roof Inspection",
-    description: "Checking the condition of your roof and spotting problems early.",
+    description:
+      "Checking the condition of your roof and spotting problems early.",
   },
 ];
 
 export default function Services() {
   return (
-    <section id="services" className={styles.services} aria-labelledby="services-title">
+    <section
+      id="services"
+      className={styles.services}
+      aria-labelledby="services-title"
+    >
       <div className={`container ${styles.inner}`}>
-        <div className={styles.intro}>
+        <Reveal className={styles.intro}>
           <h2 id="services-title">Our Services</h2>
           <p className={styles.lead}>
-            Three services for homes in Boca Raton and nearby. Not sure which one you need?
+            Three services for homes in Boca Raton and nearby. Not sure which
+            one you need?
           </p>
           <a href="#contact" className={styles.link}>
             Ask us about your roof
           </a>
-        </div>
+        </Reveal>
 
-        <ul className={styles.list}>
-          {services.map((service) => (
-            <li key={service.title} className={styles.item}>
-              <h3>{service.title}</h3>
-              <p>{service.description}</p>
-            </li>
-          ))}
-        </ul>
+        <Reveal delay={0.06}>
+          <ul className={styles.list} role="list">
+            {services.map((service) => (
+              <li key={service.title} className={styles.item}>
+                <h3>{service.title}</h3>
+                <p>{service.description}</p>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </div>
     </section>
   );
