@@ -31,3 +31,9 @@ Search terms: `tile roof florida`, `roof tiles blue sky`, `house roof palm trees
 - Check that no personal or location metadata is left in the file.
 - Add the image to the table above.
 - Present gallery photos as illustrative images, never as completed EverRoof jobs.
+
+## Testimonial portraits
+
+`src/assets/testimonials/portrait-1.webp` to `portrait-3.webp` are AI-generated
+with [ferramenta usada], [mês/ano]. They do not depict real people. The quotes and
+names in the testimonials section are fictional and written for this demo.

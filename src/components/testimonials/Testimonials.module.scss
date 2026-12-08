@@ -1,37 +1,71 @@
+@use "../../styles/mixins" as *;
+
 .testimonials {
-    padding: 3rem 1rem;
-    text-align: center;
+  padding-block: var(--section-space);
+}
+
+.inner {
+  display: grid;
+  gap: var(--space-2xl);
+
+  @include from($bp-lg) {
+    grid-template-columns: 2fr 3fr;
+    gap: var(--space-4xl);
+    align-items: start;
+  }
+}
+
+.intro h2 {
+  font-size: var(--text-3xl);
 }
 
 .notice {
-    margin-top: 0.5rem;
-    color: var(--gray);
+  max-width: 40ch;
+  margin-top: var(--space-md);
+  color: var(--gray);
 }
 
-.grid {
-    display: grid;
-    gap: 1.5rem;
-    max-width: 64rem;
-    margin: 2rem auto 0;
-    list-style: none;
-
-    @media (min-width: 768px) {
-        grid-template-columns: repeat(3, 1fr);
-    }
+.list {
+  list-style: none;
+  border-top: var(--hairline);
 }
 
-.card {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 1.5rem;
-    background: var(--sand);
-    border-radius: 4px;
+.item {
+  display: grid;
+  grid-template-columns: 4rem 1fr; // retrato | relato
+  gap: var(--space-lg);
+  align-items: start;
+  padding-block: var(--space-xl);
+  border-bottom: var(--hairline);
 }
 
-.tag {
-    font-size: 0.875rem;
-    font-weight: 700;
-    color: var(--brick);
+.avatar {
+  display: block;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%; // quadro redondo
+  object-fit: cover;  // recorta sem distorcer, se a foto não for quadrada
+}
+
+.quote p {
+  font-family: var(--font-heading), Georgia, serif;
+  font-size: var(--text-lg);
+  line-height: 1.45;
+  color: var(--graphite);
+}
+
+.author {
+  margin-top: var(--space-md);
+}
+
+.name {
+  display: block;
+  font-weight: 700; // o realce que você pediu
+  color: var(--graphite);
+}
+
+.meta {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--gray); // 6,0:1 sobre off-white
 }
