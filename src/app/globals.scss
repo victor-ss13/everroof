@@ -10,27 +10,27 @@
   --gray: #5c5f66;
 
   // ---------- Espaçamento (DESIGN.md › Layout; base 4px) ----------
-  --space-xs: 0.25rem;  // 4px
-  --space-sm: 0.5rem;   // 8px
-  --space-md: 0.75rem;  // 12px
-  --space-lg: 1rem;     // 16px
-  --space-xl: 1.5rem;   // 24px
-  --space-2xl: 2rem;    // 32px
-  --space-3xl: 3rem;    // 48px
-  --space-4xl: 4rem;    // 64px
-  --space-5xl: 6rem;    // 96px
-  --space-6xl: 8rem;    // 128px
+  --space-xs: 0.25rem; // 4px
+  --space-sm: 0.5rem; // 8px
+  --space-md: 0.75rem; // 12px
+  --space-lg: 1rem; // 16px
+  --space-xl: 1.5rem; // 24px
+  --space-2xl: 2rem; // 32px
+  --space-3xl: 3rem; // 48px
+  --space-4xl: 4rem; // 64px
+  --space-5xl: 6rem; // 96px
+  --space-6xl: 8rem; // 128px
   --section-space: clamp(4.5rem, 10vw, 8rem); // ritmo entre seções: 72–128px
   --container-max: 75rem; // 1200px
-  --gutter: 1.5rem;       // margem lateral no celular: 24px
+  --gutter: 1.5rem; // margem lateral no celular: 24px
 
   // ---------- Tipografia (escala 1,25) ----------
-  --text-sm: 0.875rem;   // 14px: labels e legendas
+  --text-sm: 0.875rem; // 14px: labels e legendas
   --text-base: 1.125rem; // 18px: texto corrido
-  --text-lg: 1.375rem;   // 22px: subtítulo
-  --text-xl: 1.75rem;    // 28px: título de card/etapa
+  --text-lg: 1.375rem; // 22px: subtítulo
+  --text-xl: 1.75rem; // 28px: título de card/etapa
   --text-2xl: 2.1875rem; // 35px: reserva da escala
-  --text-3xl: 2.75rem;   // 44px: título de seção
+  --text-3xl: 2.75rem; // 44px: título de seção
   --text-hero: clamp(2.5rem, 6vw, 4rem); // 40–64px: só o h1 do hero
 
   // ---------- Forma ----------
@@ -42,7 +42,7 @@
   --duration-fast: 150ms; // hover e press
   --duration-base: 250ms; // menu mobile, lightbox
   --duration-slow: 500ms; // entrada de seção
-  --stagger: 60ms;        // atraso entre itens de uma mesma entrada
+  --stagger: 60ms; // atraso entre itens de uma mesma entrada
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -56,7 +56,7 @@
 }
 
 body {
-  min-height: 100vh;  // fallback para navegadores sem dvh
+  min-height: 100vh; // fallback para navegadores sem dvh
   min-height: 100dvh; // altura real visível no celular (desconta a barra do navegador)
   display: flex;
   flex-direction: column;

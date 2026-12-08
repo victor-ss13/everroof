@@ -11,7 +11,9 @@ export default function Footer() {
     <footer className={styles.footer}>
       <div className={`container ${styles.inner}`}>
         <div>
-          <a href="#" className={styles.brand}>EverRoof</a>
+          <a href="#" className={styles.brand}>
+            EverRoof
+          </a>
           <p className={styles.tagline}>
             Roof repair, replacement and inspections in Boca Raton, FL.
           </p>
@@ -41,7 +43,8 @@ export default function Footer() {
       <div className="container">
         {/* aviso de demo: sempre visível */}
         <p className={styles.bottom}>
-          © {year} EverRoof. Fictional company, demo website built for a portfolio.
+          © {year} EverRoof. Fictional company, demo website built for a
+          portfolio.
         </p>
       </div>
     </footer>

@@ -52,7 +52,8 @@
 
 .heading {
   margin-bottom: var(--space-md);
-  font-family: var(--font-body), Arial, sans-serif; // rótulo, não título editorial
+  font-family:
+    var(--font-body), Arial, sans-serif; // rótulo, não título editorial
   font-size: var(--text-sm);
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -82,8 +83,8 @@
 }
 
 .bottom {
-  margin-top: var(--space-2xl);  // 32px, em vez de 48
-  padding-top: var(--space-lg);  // 16px, em vez de 24
+  margin-top: var(--space-2xl); // 32px, em vez de 48
+  padding-top: var(--space-lg); // 16px, em vez de 24
   border-top: 1px solid rgb(250 248 245 / 0.12);
   font-size: var(--text-sm);
 }

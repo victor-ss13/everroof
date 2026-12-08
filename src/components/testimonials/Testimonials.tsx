@@ -19,7 +19,8 @@ const testimonials = [
     photo: portrait2,
   },
   {
-    quote: "Communication was easy from the first message to the final walkthrough.",
+    quote:
+      "Communication was easy from the first message to the final walkthrough.",
     name: "Grace T.",
     place: "Deerfield Beach",
     photo: portrait3,
@@ -28,14 +29,18 @@ const testimonials = [
 
 export default function Testimonials() {
   return (
-    <section id="testimonials" className={styles.testimonials} aria-labelledby="testimonials-title">
+    <section
+      id="testimonials"
+      className={styles.testimonials}
+      aria-labelledby="testimonials-title"
+    >
       <div className={`container ${styles.inner}`}>
         <div className={styles.intro}>
           <h2 id="testimonials-title">Testimonials</h2>
           {/* aviso único, antes dos relatos: é lido primeiro */}
           <p className={styles.notice}>
-            These quotes were written for this demo and the portraits are AI-generated.
-            They are not real customers.
+            These quotes were written for this demo and the portraits are
+            AI-generated. They are not real customers.
           </p>
         </div>
 

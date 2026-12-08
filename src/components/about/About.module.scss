@@ -1,7 +1,9 @@
 @use "../../styles/mixins" as *;
 
 .about {
-  padding-block: var(--section-space); // fundo off-white padrão: alterna com o sand do Services
+  padding-block: var(
+    --section-space
+  ); // fundo off-white padrão: alterna com o sand do Services
 }
 
 .inner {
@@ -31,7 +33,9 @@
   margin-top: var(--space-2xl);
   padding-left: var(--space-xl);
   list-style: none;
-  border-left: var(--hairline); // trilho estático; a linha animada da fase 5 passa por cima
+  border-left: var(
+    --hairline
+  ); // trilho estático; a linha animada da fase 5 passa por cima
 }
 
 .step {

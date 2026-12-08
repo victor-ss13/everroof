@@ -1,5 +1,5 @@
 // Breakpoints. Media queries não aceitam var(), por isso aqui são variáveis SCSS.
-$bp-md: 768px;  // tablet: o valor que o site já usa em 4 módulos
+$bp-md: 768px; // tablet: o valor que o site já usa em 4 módulos
 $bp-lg: 1024px; // desktop: onde os layouts split (texto | imagem) ficam lado a lado
 
 // Mobile first: estilos fora do mixin valem para todos os tamanhos;

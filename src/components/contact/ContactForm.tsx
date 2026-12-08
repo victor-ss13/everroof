@@ -5,7 +5,8 @@ import styles from "./Contact.module.scss";
 
 // União discriminada: o campo "kind" diz qual formato o objeto tem.
 // Parecido com um switch por tipo no C#: o TypeScript sabe que "url" só existe em "blocked".
-type Status = { kind: "idle" } | { kind: "opened" } | { kind: "blocked"; url: string };
+type Status =
+  { kind: "idle" } | { kind: "opened" } | { kind: "blocked"; url: string };
 
 export default function ContactForm({ phone }: { phone: string }) {
   const [status, setStatus] = useState<Status>({ kind: "idle" });

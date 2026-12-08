@@ -55,7 +55,9 @@
     }
 
     &:hover {
-      color: var(--brick-dark); // o ícone escurece junto, por causa do currentColor
+      color: var(
+        --brick-dark
+      ); // o ícone escurece junto, por causa do currentColor
     }
   }
 }
