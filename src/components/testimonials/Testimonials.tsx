@@ -31,7 +31,7 @@ export default function Testimonials() {
     <section id="testimonials" className={styles.testimonials} aria-labelledby="testimonials-title">
       <div className={`container ${styles.inner}`}>
         <div className={styles.intro}>
-          <h2 id="testimonials-title">Sample Testimonials</h2>
+          <h2 id="testimonials-title">Testimonials</h2>
           {/* aviso único, antes dos relatos: é lido primeiro */}
           <p className={styles.notice}>
             These quotes were written for this demo and the portraits are AI-generated.
