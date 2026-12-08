@@ -1,14 +1,7 @@
 import { phone } from "@/lib/contact";
 import styles from "./Header.module.scss";
 import NavMenu from "./NavMenu";
-
-const links = [
-  { href: "#services", label: "Services" },
-  { href: "#about", label: "About" },
-  { href: "#gallery", label: "Gallery" },
-  { href: "#testimonials", label: "Testimonials" },
-  { href: "#contact", label: "Contact" },
-];
+import { navLinks } from "@/lib/navigation";
 
 export default function Header() {
   return (
@@ -17,7 +10,7 @@ export default function Header() {
       <div className={`container ${styles.inner}`}>
         <a href="#" className={styles.brand}>EverRoof</a>
 
-        <NavMenu links={links} />
+        <NavMenu links={navLinks} />
 
         {/* Sem número configurado, o botão não aparece (mesma regra do Contact). */}
         {phone && (
