@@ -1,59 +1,158 @@
+@use "../../styles/mixins" as *;
+
 .contact {
-  padding: 3rem 1rem;
-  text-align: center;
-  background: var(--sand);
+  padding-block: var(--section-space);
+  background: var(--sand); // alterna com o off-white de Testimonials
 }
 
+.inner {
+  display: grid;
+  gap: var(--space-2xl);
+
+  @include from($bp-lg) {
+    grid-template-columns: 2fr 3fr;
+    gap: var(--space-4xl);
+    align-items: start;
+  }
+}
+
+.intro h2 {
+  font-size: var(--text-3xl);
+}
+
+.lead {
+  max-width: 40ch;
+  margin-top: var(--space-md);
+  color: var(--gray); // 5,4:1 sobre sand
+}
+
+// ---------- Canais diretos ----------
+.channels {
+  margin-top: var(--space-2xl);
+  list-style: none;
+  border-top: var(--hairline);
+}
+
+.channel {
+  display: grid;
+  gap: var(--space-xs);
+  padding-block: var(--space-lg);
+  border-bottom: var(--hairline);
+
+  a {
+    display: inline-flex; // ícone e texto lado a lado, centralizados na vertical
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: var(--text-lg); // canal com mais presença: 22px
+    font-weight: 600;
+    color: var(--brick);
+    text-decoration: none; // o sublinhado vai só no texto (abaixo), não no ícone
+
+    span {
+      text-decoration: underline;
+      text-underline-offset: 0.25em;
+      overflow-wrap: anywhere; // e-mail longo não estoura no celular
+    }
+
+    &:hover {
+      color: var(--brick-dark); // o ícone escurece junto, por causa do currentColor
+    }
+  }
+}
+
+.channelLabel {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.04em; // estilo "Label" do DESIGN.md
+  color: var(--gray);
+}
+
+.icon {
+  flex-shrink: 0; // no celular, o e-mail quebra mas o ícone não encolhe
+}
+
+// ---------- Formulário ----------
 .form {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  max-width: 32rem;
-  margin: 2rem auto;
-  text-align: left;
+  display: grid;
+  gap: var(--space-lg);
+  padding: var(--space-xl);
+  border: var(--hairline);
+  border-radius: var(--radius-md);
+  background: var(--off-white); // painel claro sobre o sand, sem sombra
+
+  @include from($bp-md) {
+    padding: var(--space-2xl);
+  }
+}
+
+.field {
+  display: grid;
+  gap: var(--space-xs);
 
   label {
-    font-weight: 700;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--graphite);
   }
 
   input,
   select,
   textarea {
     width: 100%;
-    margin-bottom: 0.75rem;
-    padding: 0.75rem;
+    padding: var(--space-md);
     font: inherit;
+    color: var(--graphite);
     background: #fff;
-    border: 1px solid var(--gray);
-    border-radius: 4px;
+    border: 1px solid var(--gray); // borda de campo precisa de 3:1; gray dá 6:1
+    border-radius: var(--radius-sm);
   }
 
-  button {
-    padding: 0.75rem;
-    font: inherit;
-    font-weight: 700;
-    color: #fff;
-    background: var(--brick);
-    border: 0;
-    border-radius: 4px;
-    cursor: pointer;
+  textarea {
+    resize: vertical; // só cresce para baixo, não quebra o layout
+  }
+}
 
-    &:hover {
-      background: var(--brick-dark);
-    }
+.form button {
+  justify-self: start; // botão do tamanho do texto, não da largura toda
+  padding: var(--space-md) var(--space-xl);
+  font: inherit;
+  font-weight: 700;
+  color: var(--off-white);
+  background: var(--brick);
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
 
-    &:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
+  @include motion-ok {
+    transition: background-color var(--duration-fast) var(--ease-standard);
+  }
+
+  &:hover:not(:disabled) {
+    background: var(--brick-dark);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
   }
 }
 
 .hint {
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   color: var(--gray);
 }
 
-.other {
-  overflow-wrap: anywhere;
+.status {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--graphite);
+
+  &:empty {
+    position: absolute;
+  }
+
+  a {
+    color: var(--brick);
+  }
 }

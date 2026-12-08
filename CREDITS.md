@@ -35,5 +35,10 @@ Search terms: `tile roof florida`, `roof tiles blue sky`, `house roof palm trees
 ## Testimonial portraits
 
 `src/assets/testimonials/portrait-1.webp` to `portrait-3.webp` are AI-generated
-with [ferramenta usada], [mês/ano]. They do not depict real people. The quotes and
+with Gemini Nano Banana Pro, 12/2026. They do not depict real people. The quotes and
 names in the testimonials section are fictional and written for this demo.
+
+## Icons
+
+Phone and mail icons in `src/components/contact/ContactIcons.tsx` are from
+[Feather Icons](https://feathericons.com) by Cole Bemis, MIT License.
