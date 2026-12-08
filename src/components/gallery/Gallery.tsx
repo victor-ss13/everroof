@@ -29,7 +29,7 @@ export default function Gallery() {
       <div className="container">
         <div className={styles.header}>
           <h2 id="gallery-title">Gallery</h2>
-          <p>
+          <p className={styles.notice}>
             Illustrative images from stock libraries. They are not EverRoof
             projects.
           </p>
