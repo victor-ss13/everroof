@@ -112,3 +112,7 @@ html {
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}

@@ -1,31 +1,151 @@
+@use "../../styles/mixins" as *;
+
 .gallery {
-    padding: 3rem 1rem;
-    text-align: center;
-    background: var(--sand);
+  padding-block: var(--section-space);
+  background: var(--sand); // alterna com o off-white do About
+}
+
+.header {
+  display: grid;
+  gap: var(--space-md);
+  margin-bottom: var(--space-2xl);
+
+  @include from($bp-lg) {
+    grid-template-columns: 1fr auto; // título | aviso
+    align-items: end;
+  }
+
+  h2 {
+    font-size: var(--text-3xl);
+  }
 }
 
 .notice {
-    margin-top: 0.5rem;
-    color: var(--gray);
+  max-width: 40ch;
+  color: var(--gray);
 }
 
+// ---------- Grade ----------
 .grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.75rem;
-    max-width: 64rem;
-    margin: 2rem auto 0;
-    list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-md);
+  list-style: none;
 
-    @media (min-width: 768px) {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1.25rem;
+  @include from($bp-lg) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-lg);
+  }
+}
+
+.cell {
+  // celular: primeira e última na largura toda; as 4 do meio em pares
+  &:first-child,
+  &:last-child {
+    grid-column: span 2;
+  }
+
+  @include from($bp-lg) {
+    &:last-child {
+      grid-column: auto; // desfaz a regra do celular
     }
+
+    &:first-child {
+      grid-row: span 2; // destaque 2×2 no desktop: 4 + 5 = 9 células, grade 3×3 sem buracos
+    }
+  }
+}
+
+.thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden; // recorta a foto no raio
+  background: none;
+  cursor: zoom-in;
 }
 
 .photo {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 4px;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+
+  @include motion-ok {
+    transition: opacity var(--duration-fast) var(--ease-standard);
+  }
+
+  .thumb:hover & {
+    opacity: 0.85; // confirma o hover sem mover nada
+  }
+}
+
+.cell:first-child .photo {
+  @include from($bp-lg) {
+    height: 100%; // a foto destaque preenche as 2 linhas
+    aspect-ratio: auto;
+  }
+}
+
+// ---------- Lightbox ----------
+.dialog {
+  max-width: min(90vw, 52rem);
+  margin: auto; // centraliza na tela
+  padding: 0;
+  border: 0;
+  background: transparent;
+
+  &::backdrop {
+    background: rgb(43 45 49 / 0.85); // graphite translúcido
+  }
+
+  &[open] {
+    @include motion-ok {
+      animation: dialog-in var(--duration-base) var(--ease-standard);
+    }
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+.panel {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-sm);
+  border-radius: var(--radius-md);
+  background: var(--off-white);
+}
+
+.close {
+  justify-self: end;
+  padding: var(--space-xs) var(--space-lg);
+  border: var(--hairline);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  color: var(--graphite);
+  background: transparent;
+  cursor: pointer;
+}
+
+.large {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 75vh;
+  object-fit: contain; // no ampliado, mostra a foto inteira
+  border-radius: var(--radius-sm);
+}
+
+.caption {
+  font-size: var(--text-sm);
+  color: var(--gray);
 }
