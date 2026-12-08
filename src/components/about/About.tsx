@@ -1,6 +1,7 @@
 import styles from "./About.module.scss";
 import Image from "next/image";
 import photo from "@/assets/gallery/gallery-2.webp";
+import { Reveal } from "@/components/motion/Reveal";
 
 const steps = [
   {
@@ -32,19 +33,21 @@ export default function About() {
             Florida, focused on clear communication and careful work.
           </p>
 
-          <ol className={styles.steps} role="list">
-            {steps.map((step, index) => (
-              <li key={step.title} className={styles.step}>
-                <span className={styles.number} aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <Reveal delay={0.06}>
+            <ol className={styles.steps} role="list">
+              {steps.map((step, index) => (
+                <li key={step.title} className={styles.step}>
+                  <span className={styles.number} aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <h3>{step.title}</h3>
+                    <p>{step.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
 
           <p className={styles.note}>
             This is a demonstration website: the company, its services and its
@@ -52,14 +55,18 @@ export default function About() {
           </p>
         </div>
 
-        <figure className={styles.media}>
-          <Image
-            src={photo}
-            alt="Close-up of a clay tile roof ridge"
-            className={styles.image}
-          />
-          <figcaption className={styles.caption}>Illustrative photo</figcaption>
-        </figure>
+        <Reveal className={styles.media}>
+          <figure>
+            <Image
+              src={photo}
+              alt="Close-up of a clay tile roof ridge"
+              className={styles.image}
+            />
+            <figcaption className={styles.caption}>
+              Illustrative photo
+            </figcaption>
+          </figure>
+        </Reveal>
       </div>
     </section>
   );

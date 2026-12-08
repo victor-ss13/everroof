@@ -6,6 +6,7 @@ import photo5 from "@/assets/gallery/gallery-5.webp";
 import photo6 from "@/assets/gallery/gallery-6.webp";
 import GalleryGrid from "./GalleryGrid";
 import styles from "./Gallery.module.scss";
+import { Reveal } from "@/components/motion/Reveal";
 
 const photos = [
   {
@@ -37,7 +38,9 @@ export default function Gallery() {
 
         {/* o import estático vira um objeto simples ({ src, width, height }),
             então pode passar do Server para o Client Component como prop */}
-        <GalleryGrid photos={photos} />
+        <Reveal>
+          <GalleryGrid photos={photos} />
+        </Reveal>
       </div>
     </section>
   );

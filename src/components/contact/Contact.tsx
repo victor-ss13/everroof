@@ -2,6 +2,7 @@ import ContactForm from "./ContactForm";
 import styles from "./Contact.module.scss";
 import { phone, email } from "@/lib/contact";
 import { PhoneIcon, MailIcon } from "./ContactIcons";
+import { Reveal } from "@/components/motion/Reveal";
 
 export default function Contact() {
   return (
@@ -38,7 +39,9 @@ export default function Contact() {
           </ul>
         </div>
 
-        <ContactForm phone={phone} />
+        <Reveal>
+          <ContactForm phone={phone} />
+        </Reveal>
       </div>
     </section>
   );
