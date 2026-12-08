@@ -14,7 +14,7 @@ typography:
     fontFamily: "Newsreader, Georgia, serif"
     fontSize: "clamp(40px, 6vw, 64px)"
     fontWeight: 500
-    lineHeight: 1.2
+    lineHeight: 1.1
   title:
     fontFamily: "Newsreader, Georgia, serif"
     fontSize: "28px"
@@ -58,13 +58,13 @@ components:
 
 **Creative North Star: "The Calm Roofline"** *(recommendation; the name was not part of the approved direction)*
 
-EverRoof should read as a local crew that shows up on time and explains the work plainly. The page is photo-led: each section pairs a text column with an image column, alternating sides, so the roofs carry the story and the copy stays short. Layout is quiet and hairline-based. Depth comes from 1px rules and tonal surfaces, not from shadows or cards. Motion confirms an action or reveals content and never decorates.
+EverRoof should read as a local crew that shows up on time and explains the work plainly. The page is photo-led: split sections let the roofs carry the story while the copy stays short. Not every section has a photo column (Services, Testimonials and Contact do not). Layout is quiet and hairline-based. Depth comes from 1px rules and tonal surfaces, not from shadows or cards. Motion confirms an action or reveals content and never decorates.
 
-Trust is carried by honesty rather than decoration. A demo banner, a gallery notice and "Example testimonial" badges stay visible from the first paint. Phone and contact appear early and repeat through the page.
+Trust is carried by honesty rather than decoration. A demo banner, a gallery notice and the "Example customer · AI-generated portrait" labels stay visible from the first paint. Phone and contact appear early and repeat through the page.
 
 **Key Characteristics:**
-- Photo-led split layouts, alternating text and image.
-- One accent (brick), reserved for actions, links and step numbers.
+- Photo-led split layouts where a section has a photo.
+- One accent (brick), reserved for actions, links and step numbers (one exception: the demo banner border).
 - 1px hairlines instead of shadows and cards.
 - Restrained, purposeful motion that respects reduced-motion preferences.
 - Visible labels for demo content and illustrative imagery.
@@ -93,7 +93,7 @@ Trust is carried by honesty rather than decoration. A demo banner, a gallery not
 - Brick light on graphite: 5.4.
 
 ### Named Rules
-**The One Accent Rule.** Brick appears only on actions, links and step numbers. If a screen has more brick than that, something is decorative and should become neutral.
+**The One Accent Rule.** Brick appears only on actions, links and step numbers. If a screen has more brick than that, something is decorative and should become neutral. *Exception:* the DemoBanner has a brick bottom border, because it makes the demo notice stand out.
 
 **The Brick-On-Graphite Ban.** Brick on graphite measures 2.1 and is forbidden. On graphite, use brick light.
 
@@ -105,8 +105,8 @@ Trust is carried by honesty rather than decoration. A demo banner, a gallery not
 **Character:** A text serif for headings that feels editorial and steady, paired with a plain humanist sans for body copy that reads clearly on phones.
 
 ### Hierarchy
-- **Hero h1** (500, `clamp(40px, 6vw, 64px)`, line-height 1.2): the first line of the page only.
-- **Headline** (500, 44px, line-height 1.2, scale step 5 of 1.25): section headings.
+- **Hero h1** (500, `clamp(40px, 6vw, 64px)`, line-height 1.1): the first line of the page only.
+- **Headline** (500, 44px, line-height 1.25, scale step 5 of 1.25): section headings.
 - **Title** (500, 28px, line-height 1.25, scale step 3): card and step titles.
 - **Subtitle** (400, 22px, line-height 1.4, scale step 2): intro lines under headings.
 - **Body** (400, 18px, line-height 1.6): running text. Keep line length at 65–75ch.
@@ -138,7 +138,9 @@ Small, not soft. Cards and image frames use an 8px radius. Buttons, badges and i
 - **Focus:** the global 3px brick outline with 2px offset (already in `globals.scss`).
 
 ### Links
-- Brick color, underline on hover. Same focus outline as buttons.
+- Header menu links are graphite and turn brick on hover.
+- Other links and actions use brick (brick light on graphite). The hero's secondary link keeps graphite text with a brick underline.
+- Same focus outline as buttons (brick light in the footer).
 
 ### Cards / Containers
 - **Corner:** 8px.
@@ -147,26 +149,33 @@ Small, not soft. Cards and image frames use an 8px radius. Buttons, badges and i
 - **Shadow:** none.
 
 ### Step Markers (How we work)
-- Step numbers in brick. The connecting line draws on scroll (Motion `useScroll`, small client component). The line is decorative only; the step text must read correctly with the line absent.
+- Step numbers in brick. The connecting line draws on scroll over the static hairline rail: Motion `useScroll` bound directly to `scaleY`, with no spring (small client component). The line is decorative only; the step text must read correctly with the line absent.
+- The How we work photo is not sticky.
+
+### Footer
+- Compact: brand with tagline, contact channels and the demo line. No navigation column.
 
 ### Badges and Notices
-- **Demo banner, gallery notice, "Example testimonial" badge:** static. Never animated, hidden or delayed. Mark each one clearly as an example.
+- **Demo banner, gallery notice, testimonial labels:** static. Never animated, hidden or delayed. Mark each one clearly as an example.
+- Testimonial labels ("Example customer · AI-generated portrait") are neutral gray text, not brick.
 
 ### Imagery
 - Residential roofs: clay tile and metal. Warm natural light.
-- No identifiable people or brands.
+- No identifiable people or brands. *Exception:* AI-generated portraits in Testimonials, always labeled as such on each item.
 - Every photo carries an "Illustrative photo" label. Image licenses go in `CREDITS.md`.
 
 ## Motion
 
-Motion confirms and reveals. It never decorates. Library: Motion (Motion for React) only. GSAP is deferred until after the hero is reviewed.
+Motion confirms and reveals. It never decorates. Library: Motion (Motion for React) only. GSAP was considered and will not be used.
 
 - **Hover and press:** 150ms, `cubic-bezier(0.4, 0, 0.2, 1)`.
 - **Mobile menu and lightbox:** 250ms, same curve.
-- **Section entrance:** `translateY(16px)` plus fade, 500ms, stagger 60ms, `cubic-bezier(0.22, 1, 0.36, 1)`.
+- **Section entrance (`Reveal`):** fade plus `translateY(16px)`, 500ms, stagger 60ms, `cubic-bezier(0.22, 1, 0.36, 1)`.
+  - Used on: Services, How we work (steps and photo), the Gallery grid and the Contact form panel.
+  - Never used on: the hero, DemoBanner, demo notices, Testimonials, the Contact intro or the footer.
 - **Signature moment:** scroll-drawn line through the "How we work" steps.
 - **Hero image:** never starts at opacity 0. It must be visible on first paint (protects LCP).
-- **Reduced motion:** with `prefers-reduced-motion: reduce`, all content renders in place with no transforms or fades.
+- **Reduced motion:** with `prefers-reduced-motion: reduce`, `Reveal` only fades (no movement), the How we work line is hidden and smooth scrolling is off.
 
 ### Named Rules
 **The Confirm-Don't-Decorate Rule.** An animation must answer a user action or reveal new content. If removing it changes nothing the visitor needs, remove it.
@@ -174,7 +183,7 @@ Motion confirms and reveals. It never decorates. Library: Motion (Motion for Rea
 ## Do's and Don'ts
 
 ### Do:
-- **Do** lead each section with a photo column and a short text column, alternating sides.
+- **Do** pair a photo column with a short text column where a section has a photo; not every section needs one.
 - **Do** keep brick to actions, links and step numbers.
 - **Do** show phone and contact early and again near the end of the page.
 - **Do** label every photo "Illustrative photo" and list its license in `CREDITS.md`.
