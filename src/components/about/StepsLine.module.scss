@@ -1,0 +1,19 @@
+@use "../../styles/mixins" as *;
+
+.wrapper {
+    position: relative;
+}
+
+.line {
+    display: none;
+
+    @include motion-ok {
+        display: block;
+        position: absolute;
+        inset-block: 0;
+        left: -0.5px;
+        width: 2px;
+        background: var(--brick);
+        transform-origin: top;
+    }
+}
