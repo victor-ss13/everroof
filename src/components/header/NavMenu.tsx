@@ -8,6 +8,7 @@ type NavLink = { href: string; label: string };
 export default function NavMenu({ links }: { links: NavLink[] }) {
   const [open, setOpen] = useState(false); // o menu está aberto?
   const buttonRef = useRef<HTMLButtonElement>(null); // referência ao botão (como @ViewChild)
+  const rootRef = useRef<HTMLDivElement>(null);
 
   // Enquanto o menu estiver aberto, Esc fecha e devolve o foco ao botão.
   useEffect(() => {
@@ -19,29 +20,46 @@ export default function NavMenu({ links }: { links: NavLink[] }) {
         buttonRef.current?.focus();
       }
     }
+    function isOutside(target: EventTarget | null) {
+      return !rootRef.current?.contains(target as Node);
+    }
+
+    function onPointerDown(event: PointerEvent) {
+      if (isOutside(event.target)) setOpen(false);
+    }
+
+    function onFocusIn(event: FocusEvent) {
+      if (isOutside(event.target)) setOpen(false);
+    }
 
     document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown); // limpeza (como ngOnDestroy)
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("focusin", onFocusIn);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("focusin", onFocusIn);
+    };
   }, [open]); // roda de novo sempre que `open` muda
 
   return (
-    <div>
+    <div ref={rootRef}>
       <button
         ref={buttonRef}
         type="button"
         className={styles.toggle}
-        aria-expanded={open} // leitor de tela anuncia "expandido/recolhido"
-        aria-controls="main-menu" // aponta para o painel que o botão controla
-        onClick={() => setOpen((prev) => !prev)} // usa o valor anterior: forma segura de alternar
+        aria-expanded={open}
+        aria-controls="primary-nav"
+        onClick={() => setOpen((value) => !value)}
       >
         {open ? "Close" : "Menu"}
       </button>
 
       <nav
-        id="main-menu"
-        aria-label="Main"
+        id="primary-nav"
         className={styles.nav}
         data-open={open}
+        aria-label="Primary"
       >
         <ul className={styles.list}>
           {links.map((link) => (
