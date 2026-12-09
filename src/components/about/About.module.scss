@@ -72,8 +72,6 @@
 .media {
   @include from($bp-lg) {
     order: -1; // no desktop a foto vai para a esquerda; no DOM e no celular ela vem depois do texto
-    position: sticky; // a foto acompanha enquanto as etapas rolam
-    top: 6rem; // altura do header + respiro
   }
 }
 

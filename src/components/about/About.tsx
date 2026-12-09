@@ -58,18 +58,16 @@ export default function About() {
           </p>
         </div>
 
-        <Reveal className={styles.media}>
-          <figure>
+        <figure className={styles.media}>
+          <Reveal>
             <Image
               src={photo}
               alt="Close-up of a clay tile roof ridge"
               className={styles.image}
             />
-            <figcaption className={styles.caption}>
-              Illustrative photo
-            </figcaption>
-          </figure>
-        </Reveal>
+          </Reveal>
+          <figcaption className={styles.caption}>Illustrative photo</figcaption>
+        </figure>
       </div>
     </section>
   );
