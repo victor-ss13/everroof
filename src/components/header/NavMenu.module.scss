@@ -10,6 +10,14 @@
   background: transparent;
   cursor: pointer;
 
+  @include motion-ok {
+    transition: background-color var(--duration-fast) var(--ease-standard);
+  }
+
+  &:hover {
+    background: var(--sand);
+  }
+
   @include from($bp-md) {
     display: none; // desktop: a lista aparece direto, sem botão
   }

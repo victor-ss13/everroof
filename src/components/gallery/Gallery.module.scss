@@ -126,13 +126,22 @@
 
 .close {
   justify-self: end;
-  padding: var(--space-xs) var(--space-lg);
+  min-height: 2.75rem;
+  padding-inline: var(--space-lg);
   border: var(--hairline);
   border-radius: var(--radius-sm);
   font: inherit;
   color: var(--graphite);
   background: transparent;
   cursor: pointer;
+
+  @include motion-ok {
+    transition: background-color var(--duration-fast) var(--ease-standard);
+  }
+
+  &:hover {
+    background: var(--sand);
+  }
 }
 
 .large {
