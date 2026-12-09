@@ -27,9 +27,9 @@ export default function Hero() {
         </div>
 
         <figure className={styles.media}>
-            {/* eslint-disable-next-line @next/next/no-img-element -- static export has no image optimizer, so the srcset is built by hand */}
-          <img 
-            src={hero828.src} 
+          {/* eslint-disable-next-line @next/next/no-img-element -- static export has no image optimizer, so the srcset is built by hand */}
+          <img
+            src={hero828.src}
             srcSet={srcSet}
             sizes="(min-width: 1024px) 544px, calc(100vw - 48px)"
             width={hero1200.width}
@@ -37,7 +37,7 @@ export default function Hero() {
             alt="Rows of brown tile roofs under a clear sky"
             loading="eager"
             fetchPriority="high"
-            className={styles.image} 
+            className={styles.image}
           />
           <figcaption className={styles.caption}>Illustrative photo</figcaption>
         </figure>
