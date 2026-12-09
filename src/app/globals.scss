@@ -116,3 +116,10 @@ html {
 html:has(dialog[open]) {
   overflow: hidden;
 }
+
+@media (scripting: none) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
