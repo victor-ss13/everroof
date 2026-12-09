@@ -26,7 +26,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <figure className={styles.media}>
+        <figure>
           {/* eslint-disable-next-line @next/next/no-img-element -- static export has no image optimizer, so the srcset is built by hand */}
           <img
             src={hero828.src}

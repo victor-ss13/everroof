@@ -105,7 +105,7 @@
     padding: var(--space-md);
     font: inherit;
     color: var(--graphite);
-    background: #fff;
+    background: var(--off-white);
     border: 1px solid var(--gray); // borda de campo precisa de 3:1; gray dá 6:1
     border-radius: var(--radius-sm);
   }

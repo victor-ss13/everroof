@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Newsreader, Source_Sans_3 } from "next/font/google";
 import DemoBanner from "@/components/demo/DemoBanner";
 import Header from "@/components/header/Header";
@@ -20,6 +20,10 @@ export const metadata: Metadata = {
   description:
     "Demo website for EverRoof, a fictional roofing company in Boca Raton, FL.",
   robots: { index: false },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#faf8f5", // mesma cor do header: a barra do navegador no celular se funde
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -91,11 +91,11 @@ a {
   left: -9999px; // fora da tela até receber foco
 
   &:focus {
-    left: 1rem;
-    top: 1rem;
+    left: var(--space-lg);
+    top: var(--space-lg);
     z-index: 30;
-    padding: 0.5rem 1rem;
-    background: #fff;
+    padding: var(--space-sm) var(--space-lg);
+    background: var(--off-white);
   }
 }
 
