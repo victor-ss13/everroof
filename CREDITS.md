@@ -50,8 +50,8 @@ Phone and mail icons in `src/components/contact/ContactIcons.tsx` are from
 
 ## App icons
 
-| File                     | Origin and license              |
-| ------------------------ | ------------------------------- |
-| `src/app/icon.svg`       | TO CONFIRM (origin and license) |
-| `src/app/apple-icon.png` | TO CONFIRM (origin and license) |
-| `src/app/favicon.ico`    | TO CONFIRM (origin and license) |
+| File                     | Origin and license                                                                                  |
+| ------------------------ | --------------------------------------------------------------------------------------------------- |
+| `src/app/icon.svg`       | Simple vector drawing created for this project with AI assistance (Claude). No third-party artwork. |
+| `src/app/apple-icon.png` | Generated from `icon.svg` with RealFaviconGenerator (realfavicongenerator.net).                     |
+| `src/app/favicon.ico`    | Generated from `icon.svg` with RealFaviconGenerator (realfavicongenerator.net).                     |
