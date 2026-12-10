@@ -5,6 +5,9 @@
 | File | Author | Source | License |
 |---|---|---|---|
 | `src/assets/hero.webp` | João Jesus | https://www.pexels.com/photo/brown-concrete-roofs-925684/ | [Pexels License](https://www.pexels.com/license/) |
+| `src/assets/hero-1200.webp` | João Jesus | https://www.pexels.com/photo/brown-concrete-roofs-925684/ | [Pexels License](https://www.pexels.com/license/) |
+| `src/assets/hero-828.webp` | João Jesus | https://www.pexels.com/photo/brown-concrete-roofs-925684/ | [Pexels License](https://www.pexels.com/license/) |
+| `src/assets/hero-640.webp` | João Jesus | https://www.pexels.com/photo/brown-concrete-roofs-925684/ | [Pexels License](https://www.pexels.com/license/) |
 | `src/assets/gallery/gallery-1.webp` | Noa van Ieperen | https://unsplash.com/photos/jSvWD_yKzdg | [Unsplash License](https://unsplash.com/license) |
 | `src/assets/gallery/gallery-2.webp` | Filip Filipovic | https://www.pexels.com/photo/close-up-shot-of-a-roof-8046081/ | [Pexels License](https://www.pexels.com/license/) |
 | `src/assets/gallery/gallery-3.webp` | wolfart | https://www.pexels.com/photo/modern-mansion-facade-26595553/ | [Pexels License](https://www.pexels.com/license/) |
@@ -13,6 +16,8 @@
 | `src/assets/gallery/gallery-6.webp` | Jan van der Wolf | https://www.pexels.com/photo/roof-with-red-tiles-on-the-background-of-clear-blue-sky-16587704/ | [Pexels License](https://www.pexels.com/license/) |
 
 Changes made to the originals: cropped (gallery only), resized (gallery to 800 px wide) and converted to WebP.
+
+`hero-1200.webp`, `hero-828.webp` and `hero-640.webp` are resized versions of the same photo as `hero.webp` (1920 px wide). The site serves the resized files; `hero.webp` is kept in the repository as their source.
 
 ## Where to find more images
 
@@ -42,3 +47,11 @@ names in the testimonials section are fictional and written for this demo.
 
 Phone and mail icons in `src/components/contact/ContactIcons.tsx` are from
 [Feather Icons](https://feathericons.com) by Cole Bemis, MIT License.
+
+## App icons
+
+| File | Origin and license |
+|---|---|
+| `src/app/icon.svg` | TO CONFIRM (origin and license) |
+| `src/app/apple-icon.png` | TO CONFIRM (origin and license) |
+| `src/app/favicon.ico` | TO CONFIRM (origin and license) |
