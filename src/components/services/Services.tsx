@@ -3,15 +3,15 @@ import { Reveal } from "@/components/motion/Reveal";
 
 const services = [
   {
-    title: "Roof Repair",
+    title: "Roof repair",
     description: "Fixing leaks, broken tiles and damaged flashing.",
   },
   {
-    title: "Roof Replacement",
+    title: "Roof replacement",
     description: "Removing an old roof and installing a new one.",
   },
   {
-    title: "Roof Inspection",
+    title: "Roof inspection",
     description:
       "Checking the condition of your roof and spotting problems early.",
   },
