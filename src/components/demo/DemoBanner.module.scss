@@ -1,7 +1,7 @@
 .banner {
-  padding: 0.5rem 1rem;
+  padding: var(--space-sm) var(--space-lg);
   text-align: center;
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   color: var(--graphite);
   background: var(--sand);
   border-bottom: 3px solid var(--brick);

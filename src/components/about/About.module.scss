@@ -1,18 +1,91 @@
+@use "../../styles/mixins" as *;
+
 .about {
-    padding: 3rem 1rem;
-    text-align: center;
+  padding-block: var(
+    --section-space
+  ); // fundo off-white padrão: alterna com o sand do Services
 }
 
-.content {
-    max-width: 40rem;
-    margin: 0 auto;
+.inner {
+  display: grid;
+  gap: var(--space-3xl);
 
-    h2 {
-        margin-bottom: 1rem;
-    }
+  @include from($bp-lg) {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4xl);
+    align-items: start;
+  }
+}
 
-    p + p {
-        margin-top: 1rem;
-        color: var(--gray);
-    }
+.content h2 {
+  font-size: var(--text-3xl);
+}
+
+.lead {
+  max-width: 48ch;
+  margin-top: var(--space-md);
+  font-size: var(--text-lg);
+  color: var(--gray);
+}
+
+// ---------- Etapas ----------
+.steps {
+  margin-top: var(--space-2xl);
+  padding-left: var(--space-xl);
+  list-style: none;
+  border-left: var(
+    --hairline
+  ); // trilho estático; a linha animada da fase 5 passa por cima
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 3rem 1fr; // número | texto
+  gap: var(--space-md);
+  padding-block: var(--space-lg);
+
+  h3 {
+    font-size: var(--text-xl);
+  }
+
+  p {
+    margin-top: var(--space-xs);
+    color: var(--gray);
+  }
+}
+
+.number {
+  font-family: var(--font-heading), Georgia, serif;
+  font-size: var(--text-xl);
+  line-height: 1.25; // igual ao h3, para os dois ficarem na mesma linha
+  color: var(--brick); // uso permitido do acento: número de etapa
+  font-variant-numeric: tabular-nums; // dígitos com a mesma largura
+}
+
+.note {
+  margin-top: var(--space-2xl);
+  font-size: var(--text-sm);
+  color: var(--gray);
+}
+
+// ---------- Foto ----------
+.media {
+  @include from($bp-lg) {
+    order: -1; // no desktop a foto vai para a esquerda; no DOM e no celular ela vem depois do texto
+  }
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5; // retrato: equilibra com a coluna de etapas, que é alta
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+.caption {
+  margin-top: var(--space-sm);
+  font-size: var(--text-sm);
+  color: var(--gray);
 }

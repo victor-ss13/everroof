@@ -1,8 +1,90 @@
+@use "../../styles/mixins" as *;
+
 .footer {
-  margin-top: auto;
-  padding: 1.5rem 1rem;
-  text-align: center;
-  font-size: 0.875rem;
-  color: #fff;
+  margin-top: auto; // empurra o rodapé para o fim da página (body é flex em coluna)
+  padding-block: var(--space-3xl) var(--space-xl); // 48px no topo, em vez de 64
+  color: rgb(250 248 245 / 0.72); // off-white 72%: ~7,5:1 sobre graphite
   background: var(--graphite);
+
+  // Sobre graphite, brick é proibido (2,1). Links usam brick-light (5,4).
+  a {
+    color: var(--brick-light);
+    text-underline-offset: 0.25em;
+
+    &:hover {
+      color: var(--off-white);
+    }
+  }
+
+  // O contorno global é brick: aqui ele sumiria no fundo escuro.
+  :focus-visible {
+    outline-color: var(--brick-light);
+  }
+}
+
+.inner {
+  display: grid;
+  gap: var(--space-2xl);
+
+  @include from($bp-md) {
+    grid-template-columns: 1fr auto; // marca | contato (o contato ocupa só o que precisa)
+    gap: var(--space-4xl);
+    align-items: start;
+  }
+}
+
+.brand {
+  font-family: var(--font-heading), Georgia, serif;
+  font-size: var(--text-xl);
+  font-weight: 700;
+  text-decoration: none;
+
+  // especificidade maior que ".footer a": a marca fica off-white, não brick-light
+  .footer & {
+    color: var(--off-white);
+  }
+}
+
+.tagline {
+  max-width: 32ch;
+  margin-top: var(--space-sm);
+}
+
+.heading {
+  margin-bottom: var(--space-md);
+  font-family:
+    var(--font-body), Arial, sans-serif; // rótulo, não título editorial
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--off-white);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-sm);
+  list-style: none;
+}
+
+.iconLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  text-decoration: none;
+
+  span {
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+  }
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+.bottom {
+  margin-top: var(--space-2xl); // 32px, em vez de 48
+  padding-top: var(--space-lg); // 16px, em vez de 24
+  border-top: 1px solid rgb(250 248 245 / 0.12);
+  font-size: var(--text-sm);
 }
