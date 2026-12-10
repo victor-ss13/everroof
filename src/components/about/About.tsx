@@ -30,7 +30,7 @@ export default function About() {
         <div className={styles.content}>
           <h2 id="about-title">How we work</h2>
           <p className={styles.lead}>
-            EverRoof is a roof company concept for homeowners in Boca Raton,
+            EverRoof is a roofing company concept for homeowners in Boca Raton,
             Florida, focused on clear communication and careful work.
           </p>
 

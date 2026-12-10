@@ -13,7 +13,7 @@ export default function Contact() {
     >
       <div className={`container ${styles.inner}`}>
         <div className={styles.intro}>
-          <h2 id="contact-title">Contact Us</h2>
+          <h2 id="contact-title">Contact us</h2>
           <p className={styles.lead}>
             Tell us about your roof. The form opens WhatsApp with your message
             ready, or you can reach us directly.

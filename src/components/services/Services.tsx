@@ -26,7 +26,7 @@ export default function Services() {
     >
       <div className={`container ${styles.inner}`}>
         <Reveal className={styles.intro}>
-          <h2 id="services-title">Our Services</h2>
+          <h2 id="services-title">Our services</h2>
           <p className={styles.lead}>
             Three services for homes in Boca Raton and nearby. Not sure which
             one you need?
