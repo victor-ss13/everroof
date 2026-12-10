@@ -2,7 +2,7 @@
 
 A single-page website for **EverRoof, a fictional roofing company** in Boca Raton, FL.
 
-This is a study and portfolio project. There is no real company, client or contract behind it. Testimonials are examples written for the demo, and photos are illustrative stock images, not completed jobs.
+This is a study and portfolio project. There is no real company, client or contract behind it. Testimonials and reviews are illustrative examples written for the demo. Photos are illustrative stock images, not completed jobs. The testimonial portraits are AI-generated and labeled on the site as "Example customer · AI-generated portrait".
 
 ## Features
 
@@ -17,6 +17,7 @@ This is a study and portfolio project. There is no real company, client or contr
 - Next.js 16 (App Router) with static export
 - React 19 and TypeScript
 - SCSS Modules
+- Motion (Motion for React, `motion`): scroll entrances and the "How we work" progress line; respects `prefers-reduced-motion`
 
 ## Running locally
 
@@ -27,6 +28,15 @@ npm install
 cp .env.example .env.local
 npm run dev
 ```
+
+Other scripts:
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Starts the development server |
+| `npm run build` | Builds the static site into `out/` |
+| `npm run lint` | Runs ESLint |
+| `npm run format` | Runs Prettier and rewrites the files in `src/` |
 
 On Windows PowerShell, `cp` also works. Open http://localhost:3000.
 
