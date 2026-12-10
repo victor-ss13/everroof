@@ -31,11 +31,11 @@ npm run dev
 
 Other scripts:
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | Starts the development server |
-| `npm run build` | Builds the static site into `out/` |
-| `npm run lint` | Runs ESLint |
+| Command          | What it does                                   |
+| ---------------- | ---------------------------------------------- |
+| `npm run dev`    | Starts the development server                  |
+| `npm run build`  | Builds the static site into `out/`             |
+| `npm run lint`   | Runs ESLint                                    |
 | `npm run format` | Runs Prettier and rewrites the files in `src/` |
 
 On Windows PowerShell, `cp` also works. Open http://localhost:3000.
