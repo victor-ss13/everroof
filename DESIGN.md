@@ -52,7 +52,7 @@ components:
 
 # Design System: EverRoof
 
-> **Status: target direction, approved by Victor on 2026-12-07.** Everything in this file is the target for the redesign on `redesign/explore` unless marked *(current)*. Only the color palette and the body font (Source Sans 3) are already in the code; `main` still runs the MVP with Merriweather headings.
+> **Status: implemented and reviewed (phase 6).** The redesign is in the code on `redesign/explore` and this file is the source of truth for it. Still pending: the review on the Vercel Preview.
 
 ## Overview
 
@@ -64,14 +64,14 @@ Trust is carried by honesty rather than decoration. A demo banner, a gallery not
 
 **Key Characteristics:**
 - Photo-led split layouts where a section has a photo.
-- One accent (brick), reserved for actions, links and step numbers (one exception: the demo banner border).
+- One accent (brick), reserved for actions, links and step numbers (two exceptions: the demo banner border and the How we work progress line).
 - 1px hairlines instead of shadows and cards.
 - Restrained, purposeful motion that respects reduced-motion preferences.
 - Visible labels for demo content and illustrative imagery.
 
 ## Colors
 
-*(current)* A warm neutral base with graphite text and a single brick accent. The palette is the existing one, kept as is, and every value below is defined in `src/app/globals.scss`.
+A warm neutral base with graphite text and a single brick accent. The palette is the existing one, kept as is, and every value below is defined in `src/app/globals.scss`.
 
 ### Primary
 - **Brick** (`#9e3d2b`): the only accent. Used for primary buttons, links and step numbers. Never for decorative fills.
@@ -86,21 +86,21 @@ Trust is carried by honesty rather than decoration. A demo banner, a gallery not
 - **Sand** (`#efeae4`): alternate section background and card-free tonal blocks.
 - **Gray** (`#5c5f66`): secondary text, captions and labels.
 
-### Contrast *(from the approved direction; not re-measured in this pass)*
+### Contrast *(WCAG ratios computed from the front matter values, 2026-12-09)*
 - Graphite on off-white: 13.0. Gray on off-white: 6.0. Gray on sand: 5.4.
 - Brick on off-white: 6.3. Brick on sand: 5.6.
-- White on brick: 6.7. White on brick dark: 8.9.
+- Off-white on brick: 6.3. Off-white on brick dark: 8.4.
 - Brick light on graphite: 5.4.
 
 ### Named Rules
-**The One Accent Rule.** Brick appears only on actions, links and step numbers. If a screen has more brick than that, something is decorative and should become neutral. *Exception:* the DemoBanner has a brick bottom border, because it makes the demo notice stand out.
+**The One Accent Rule.** Brick appears only on actions, links and step numbers. If a screen has more brick than that, something is decorative and should become neutral. *Exceptions:* the DemoBanner has a brick bottom border, because it makes the demo notice stand out; the How we work progress line (`StepsLine`) is brick, because it marks progress through the numbered steps.
 
 **The Brick-On-Graphite Ban.** Brick on graphite measures 2.1 and is forbidden. On graphite, use brick light.
 
 ## Typography
 
 **Headline Font:** Newsreader, replacing Merriweather, with Georgia and serif fallback.
-**Body Font:** Source Sans 3 *(current)*, with Arial and sans-serif fallback.
+**Body Font:** Source Sans 3, with Arial and sans-serif fallback.
 
 **Character:** A text serif for headings that feels editorial and steady, paired with a plain humanist sans for body copy that reads clearly on phones.
 
@@ -162,7 +162,7 @@ Small, not soft. Cards and image frames use an 8px radius. Buttons, badges and i
 ### Imagery
 - Residential roofs: clay tile and metal. Warm natural light.
 - No identifiable people or brands. *Exception:* AI-generated portraits in Testimonials, always labeled as such on each item.
-- Every photo carries an "Illustrative photo" label. Image licenses go in `CREDITS.md`.
+- Photos are marked as illustrative: the hero and How we work photos have an "Illustrative photo" caption, the Gallery grid has one notice for the whole set, and the Gallery lightbox captions each photo "Illustrative photo · …". Image licenses go in `CREDITS.md`.
 
 ## Motion
 
@@ -186,7 +186,7 @@ Motion confirms and reveals. It never decorates. Library: Motion (Motion for Rea
 - **Do** pair a photo column with a short text column where a section has a photo; not every section needs one.
 - **Do** keep brick to actions, links and step numbers.
 - **Do** show phone and contact early and again near the end of the page.
-- **Do** label every photo "Illustrative photo" and list its license in `CREDITS.md`.
+- **Do** mark photos as illustrative (captions on the hero, How we work and lightbox photos; one notice for the Gallery grid) and list each license in `CREDITS.md`.
 - **Do** keep demo banners and example badges visible and unanimated.
 
 ### Don't:
